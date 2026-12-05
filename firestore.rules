@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function admin() { return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+    function me(u) { return request.auth != null && request.auth.uid == u; }
+
+    match /admins/{u} { allow read: if me(u); }           // admins are added in the console only
+    match /settings/{d} { allow read: if true; allow write: if admin(); }
+
+    match /users/{u} {
+      allow read: if me(u) || admin();
+      allow create: if me(u) && request.resource.data.keys().hasOnly(['name','phone','consentAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() < 80;
+      allow delete: if admin();
+    }
+    match /applications/{id} {
+      allow read: if me(resource.data.uid) || admin();
+      allow create: if me(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid','name','phone','type','amount','months','stage','declined','consent','createdAt'])
+        && request.resource.data.stage == 0 && request.resource.data.declined == false && request.resource.data.consent == true
+        && request.resource.data.amount is number && request.resource.data.amount >= 500 && request.resource.data.amount <= 1000000
+        && request.resource.data.months is int && request.resource.data.months >= 1 && request.resource.data.months <= 60
+        && request.resource.data.type in ['Personal loan','Business funding'];
+      allow update, delete: if admin();                    // customers can never change stage or quote
+      match /private/{d} { allow read, write: if admin(); } // private notes, history, sent log
+    }
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','interest','message','status','createdAt'])
+        && request.resource.data.status == 'new'
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() < 80
+        && request.resource.data.message is string && request.resource.data.message.size() <= 500;
+      allow read, update, delete: if admin();
+    }
+  }
+}

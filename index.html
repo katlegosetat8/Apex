@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Links | Connecting You to Financial Possibilities</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="banner" id="bn" hidden></div>
+<header><div class="w">
+<a class="brand" href="#top"><img id="lg" alt="Apex Links logo" hidden><span class="bt"><span id="lgT">Apex Links</span><small>Financial Loans</small></span></a>
+<nav id="nav"><a href="#services" data-c="gold">Services</a><a href="#how" data-c="blue">How it works</a><a href="#docs" data-c="green">Documents</a><a href="#contact" data-c="pink">Contact</a><a href="#account" id="myNav" class="hide" data-c="purple">My applications</a></nav>
+<div class="row" style="gap:8px"><button type="button" class="b s" id="si">Sign in</button><span id="who" class="hide"></span></div>
+</div></header>
+<a class="wa" id="wa" target="_blank" rel="noopener">💬 Chat with us</a><div id="toast" role="status"></div>
+<main id="top">
+
+<div class="w hero"><div><p id="hi" class="chip hide"></p><h1 id="hH"></h1><p class="lead" id="hS"></p>
+<div class="row" style="justify-content:flex-start;gap:12px"><button type="button" class="b pulse apply">Start an application</button><a class="b o" href="#how">See how it works</a></div></div>
+<div class="box"><label>Amount: <b id="aV"></b><input id="amt" type="range"></label><label>Repay over: <b id="tV"></b><input id="trm" type="range" min="1"></label>
+<div class="mu">Estimated monthly instalment</div><div class="big" id="pm"></div>
+<div class="row mu"><span>Total to repay: <b id="tot"></b></span><span>Cost of credit: <b id="cost"></b></span></div>
+<p class="mu">Illustration only, at <span id="fn"></span>. Not an offer; the real cost is confirmed after assessment.</p><button class="b s" id="useCalc" type="button">Apply for this amount</button></div></div>
+
+<section id="offer"><div class="w">
+<div id="services"><span class="eb" data-c="gold">Our services</span><h2 id="sT"></h2><p class="lead" id="sX"></p>
+<div class="grid sv"><div class="card" data-c="gold"><h3>Personal financial assistance</h3><p class="mu">Help with life's unexpected moments, with clear costs explained up front.</p><button type="button" class="b o s apply" data-t="Personal loan">Apply now</button></div>
+<div class="card" data-c="blue"><h3>Business funding</h3><p class="mu">Funding to help your business grow, assessed fairly and responsibly.</p><button type="button" class="b o s apply" data-t="Business funding">Apply now</button></div></div></div>
+<div id="how" class="gap"><span class="eb" data-c="blue">Step by step</span><h2>How it works</h2><div class="trail" id="steps"></div><p class="lead">Follow every stage online once you have an account.</p></div>
+</div></section>
+
+<section id="docs"><div class="w"><span class="eb" data-c="green">Be prepared</span><h2>Documents and questions</h2>
+<div class="two"><div><h3>Get your paperwork ready</h3><p class="mu" id="dp"></p><div class="grid" id="checks"></div></div>
+<div><h3>Questions we hear often</h3><div id="faqs"></div></div></div></div></section>
+
+<section id="contact"><div class="w two">
+<div class="talk"><span class="eb" data-c="pink">We reply fast</span><h2>Ready when you are. Let's talk.</h2><p class="lead">Tell us what you need and we will guide you. No pressure, no jargon.</p>
+<div class="bubbles"><div class="bub b1">Hi Apex Links! 👋</div><div class="bub b2">How can we help you today?</div><div class="bub b3"><i></i><i></i><i></i></div></div>
+<a class="b wab pulse" id="wa2" target="_blank" rel="noopener">💬 Click here to talk to us</a></div>
+<form id="cF" class="box"><label>Your name<input id="cn" required maxlength="80"></label><label>I am interested in<select id="ci"><option>Personal financial assistance</option><option>Business funding</option><option>Just have a question</option></select></label>
+<label>Message<textarea id="cm" rows="3" maxlength="500"></textarea></label><button class="b">Send</button><p class="mu">Your message is saved with us and opens in WhatsApp, ready to send.</p></form></div></section>
+
+<section id="account" class="hide"><div class="w">
+<div class="row"><h2>My applications</h2><button class="b o s" id="logout">Log out</button></div>
+<form id="appF" class="box" style="margin:16px 0"><div class="two"><label>Loan type<select id="ty"><option>Personal loan</option><option>Business funding</option></select></label><label>Amount (R)<input id="ra" type="number" min="500" required></label></div>
+<label>Repay over (months)<input id="rm" type="number" min="1" max="60" required></label>
+<label class="ck"><input type="checkbox" id="c2"><span>I consent to Apex Links processing this application, including checking affordability. <a href="#" data-priv>Privacy policy</a></span></label>
+<div class="err" id="perr"></div><button class="b">Submit application</button></form><div id="mine"></div></div></section>
+</main>
+<footer><div class="w"><p id="ft"></p><p id="ncr"></p><p><a href="#" data-priv>Privacy policy</a></p></div></footer>
+
+<dialog id="authD"><button class="x" id="xD" type="button" aria-label="Close">×</button>
+<h2>Welcome to Apex Links</h2>
+<div class="tabs"><button type="button" id="tL" class="on">Log in</button><button type="button" id="tS">Create account</button></div>
+<p class="mu" id="amsg"></p>
+<div id="bk" class="box hide"><b>Accounts are not connected yet.</b> <span class="mu">Add your Firebase settings in js/config.js.</span></div>
+<form id="authF"><label>Cell number or email<input id="lid" required autocomplete="username"></label><label>Password (6+ characters)<input id="pw" type="password" minlength="6" required autocomplete="current-password"></label>
+<div id="nmWrap" class="hide"><label>Full name<input id="nm" maxlength="80"></label><label>Cell number (for WhatsApp)<input id="ph" inputmode="tel"></label>
+<label class="ck"><input type="checkbox" id="c1"><span>I have read the <a href="#" data-priv>privacy policy</a> and consent to Apex Links processing my personal information.</span></label></div>
+<div class="err" id="aerr"></div><button class="b" id="goB" style="width:100%">Log in</button></form></dialog>
+<dialog id="pv"><h2>Privacy policy</h2><div id="pvT"></div><button class="b" onclick="pv.close()">Close</button></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script><script src="js/site.js"></script></body></html>

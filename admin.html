@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Apex Links Admin</title><link rel="stylesheet" href="css/style.css"></head><body class="adm">
+<div id="toast" role="status"></div>
+<div id="lg" class="w" style="max-width:420px;padding-top:60px"><form id="lf" class="box"><h2>Admin login</h2>
+<label>Email<input id="em" type="email" required autocomplete="username"></label><label>Password<input id="pw" type="password" required autocomplete="current-password"></label>
+<div class="err" id="le"></div><button class="b">Log in</button> <button type="button" class="b o s" id="rs">Forgot password</button></form></div>
+<div id="app" class="hide"><header><div class="w"><b>Apex Links Admin</b><nav id="nv"></nav><button class="b o s" id="out">Log out</button></div></header><main class="w" style="padding:20px"><div id="v"></div></main></div>
+<dialog id="dg"></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script><script src="js/admin.js"></script></body></html>
